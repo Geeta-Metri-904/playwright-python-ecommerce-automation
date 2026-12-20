@@ -81,3 +81,30 @@ def test_checkout_without_first_name(logged_in_page):
     checkout.verify_checkout_error(
         "First Name is required"
     )
+
+
+@pytest.mark.negative
+@pytest.mark.checkout
+@pytest.mark.parametrize(
+    ("first_name", "last_name", "postal_code", "expected_error"),
+    [
+        ("Test", "", "560001", "Last Name is required"),
+        ("Test", "User", "", "Postal Code is required"),
+    ],
+    ids=["missing-last-name", "missing-postal-code"],
+)
+def test_checkout_required_fields(
+    logged_in_page, first_name, last_name, postal_code, expected_error
+):
+    inventory = InventoryPage(logged_in_page)
+    inventory.add_product_to_cart("Sauce Labs Backpack")
+    inventory.open_cart()
+
+    cart = CartPage(logged_in_page)
+    cart.verify_cart_page()
+    cart.click_checkout()
+
+    checkout = CheckoutPage(logged_in_page)
+    checkout.enter_checkout_information(first_name, last_name, postal_code)
+    checkout.click_continue()
+    checkout.verify_checkout_error(expected_error)
