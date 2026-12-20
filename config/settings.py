@@ -10,10 +10,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 ENV_FILE = BASE_DIR / ".env"
 load_dotenv(ENV_FILE, override=True)
 
-print(f"Project root: {BASE_DIR}")
-print(f"Environment file: {ENV_FILE}")
-print(f"File exists: {ENV_FILE.exists()}")
-print(f"Loaded username: {os.getenv('USERNAME')}")
 
 # Application settings
 BASE_URL = os.getenv("BASE_URL", "https://www.saucedemo.com/")
