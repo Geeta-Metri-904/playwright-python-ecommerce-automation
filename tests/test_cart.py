@@ -1,5 +1,6 @@
 
 import pytest
+from playwright.sync_api import expect
 
 from pages.inventory_page import InventoryPage
 from pages.cart_page import CartPage
@@ -40,7 +41,6 @@ def test_remove_product_from_cart(logged_in_page):
     # Verify cart badge before opening cart
     inventory.verify_cart_badge(1)
 
-    print("Product added successfully")
 
     # Open cart
     inventory.open_cart()
@@ -59,9 +59,8 @@ def test_remove_product_from_cart(logged_in_page):
     cart.remove_product("Sauce Labs Backpack")
 
     # Verify cart is empty
-    assert cart.get_cart_item_count() == 0
+    expect(cart.cart_items).to_have_count(0)
 
-    print("Product removed successfully")
 
 @pytest.mark.regression
 @pytest.mark.cart
@@ -81,5 +80,5 @@ def test_cart_with_multiple_products(logged_in_page):
 
     cart.verify_cart_page()
 
-    assert cart.get_cart_item_count() == 2
+    expect(cart.cart_items).to_have_count(2)
 
