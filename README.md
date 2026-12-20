@@ -1,181 +1,63 @@
+# SauceDemo UI Automation
 
-# SauceDemo Playwright Python Automation Framework
+Python, Playwright and Pytest test suite for the [SauceDemo](https://www.saucedemo.com/) e-commerce demo.
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![Playwright](https://img.shields.io/badge/Playwright-Automation-green)
-![Pytest](https://img.shields.io/badge/Pytest-Testing-orange)
-![GitHub Actions](https://img.shields.io/badge/CI-GitHub_Actions-black)
+## Coverage
 
-## Project Overview
+| Area | Scenarios |
+|---|---|
+| Login | Valid, invalid, locked and empty credentials |
+| Inventory | Product listing, sorting and adding products |
+| Cart | Adding, removing and multiple products |
+| Checkout | Successful order and required first-name validation |
+| Navigation | Logout |
 
-This project implements a scalable UI automation
-framework for the SauceDemo e-commerce application.
+## Framework
 
-The framework is developed using Python, Playwright,
-Pytest, and Page Object Model.
+Page Object Model classes encapsulate page interactions. Pytest fixtures provide a fresh login page or an authenticated browser page. The suite includes markers, generated checkout data, HTML reporting and screenshots on test failure.
 
-## Application URL
+```text
+config/             Application settings
+pages/              Page objects
+tests/              Test cases and fixtures
+test_data/          External test data
+utils/              Logging and test utilities
+.github/workflows/  GitHub Actions workflow
+```
 
-https://www.saucedemo.com/
+## Run locally
 
-## Tech Stack
+Use Python 3.11. From PowerShell
 
-- Python
-- Playwright
-- Pytest
-- Page Object Model
-- Pytest HTML
-- Faker
-- Git
-- GitHub Actions
-
-## Features
-
-- Page Object Model architecture
-- Reusable page methods
-- Pytest fixtures
-- Data-driven testing
-- Positive and negative scenarios
-- Dynamic test data
-- Logging
-- Failure screenshots
-- HTML reporting
-- Parallel execution
-- GitHub Actions CI/CD
-
-## Project Structure
-
-- config: Application configuration
-- pages: Page Object Model classes
-- tests: Automation test scripts
-- utils: Reusable utilities
-- test_data: External test data
-- reports: Execution reports
-- screenshots: Failure screenshots
-- logs: Execution logs
-- .github/workflows: CI/CD configuration
-
-## Installation
-
-Clone the repository:
-
-```bash
+```powershell
 git clone https://github.com/Geeta-Metri-904/playwright-python-ecommerce-automation.git
+cd playwright-python-ecommerce-automation
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+python -m pytest --browser chromium
 ```
 
-Navigate to the project:
+On macOS or Linux, activate the environment with `source .venv/bin/activate`.
+
+## Run a subset
 
 ```bash
-cd saucedemo-playwright-python
+python -m pytest -m smoke
+python -m pytest -m regression
+python -m pytest -m login
+python -m pytest --headed
 ```
 
-Create virtual environment:
+## Reports and CI
 
-```bash
-python -m venv venv
-```
+The HTML report is written to `reports/report.html`. Failed test calls capture screenshots under `screenshots/` when a browser page is available. Logs are written under `logs/`.
 
-Activate virtual environment:
+The [GitHub Actions workflow](.github/workflows/playwright.yml) installs Chromium and runs Pytest on pushes and pull requests targeting main or master. It attempts to upload reports and failure screenshots even when tests fail.
 
-```bash
-venv\Scripts\activate
-```
+## Scope
 
-Install dependencies:
+This project demonstrates functional UI automation against a public demo. Results can depend on demo availability.
 
-```bash
-pip install -r requirements.txt
-```
-
-Install browser:
-
-```bash
-playwright install chromium
-```
-
-## Execution
-
-Run all tests:
-
-```bash
-pytest
-```
-
-Run smoke tests:
-
-```bash
-pytest -m smoke
-```
-
-Run regression tests:
-
-```bash
-pytest -m regression
-```
-
-Run login tests:
-
-```bash
-pytest -m login
-```
-
-Run tests in parallel:
-
-```bash
-pytest -n 2
-```
-
-Run tests with headed browser:
-
-```bash
-pytest --headed
-```
-
-## Reporting
-
-HTML reports are generated at:
-
-reports/report.html
-
-## CI/CD
-
-GitHub Actions automatically executes the
-automation tests on pushes and pull requests.
-
-Execution reports and failure screenshots
-are uploaded as workflow artifacts.
-
-## Test Scenarios
-
-### Login
-- Valid login
-- Invalid login
-- Locked user
-- Empty credentials
-
-### Inventory
-- Product listing
-- Product sorting
-- Add product
-
-### Cart
-- Add product
-- Remove product
-- Multiple products
-
-### Checkout
-- Checkout validation
-- Order overview
-- Successful order placement
-
-### Navigation
-- Logout
-
-## Author
-
-Geeta Metri ( QA Automation Engineer )
-
-## License
-
-This project is intended for learning and
-automation testing practice.
+**Author** · [Geeta Metri](https://github.com/Geeta-Metri-904)
